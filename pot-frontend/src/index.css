@@ -1,0 +1,107 @@
+/* =========================================================
+   POT System — Global Dark Theme
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:        #0f172a;
+  --bg-card:   rgba(255,255,255,0.04);
+  --border:    rgba(255,255,255,0.08);
+  --text:      #e2e8f0;
+  --text-muted:#94a3b8;
+  --text-dim:  #64748b;
+  --accent:    #38bdf8;
+  --accent2:   #6366f1;
+  --success:   #22c55e;
+  --danger:    #ef4444;
+  --warning:   #f59e0b;
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size:   16px;
+  color-scheme: dark;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin:           0;
+  background-color: var(--bg);
+  color:            var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height:       100vh;
+}
+
+#root {
+  width:        100%;
+  max-width:    100%;
+  text-align:   left;
+  min-height:   100vh;
+  display:      flex;
+  flex-direction: column;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  margin:      0;
+  line-height: 1.3;
+  font-weight: 700;
+  color:       var(--text);
+}
+
+p { margin: 0; }
+
+a {
+  color:           var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ── Form Elements ──────────────────────────────────────── */
+input, textarea, select {
+  font-family: inherit;
+  font-size:   0.9rem;
+  color:       var(--text);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+  font-size:   0.9rem;
+}
+
+/* ── Utility classes ────────────────────────────────────── */
+.card {
+  background:    var(--bg-card);
+  border:        1px solid var(--border);
+  border-radius: 1rem;
+  padding:       1.5rem;
+}
+
+.badge-success { padding: .2rem .6rem; border-radius: .3rem; font-size: .75rem; font-weight: 700; background: rgba(34,197,94,.2);  color: #22c55e; }
+.badge-danger  { padding: .2rem .6rem; border-radius: .3rem; font-size: .75rem; font-weight: 700; background: rgba(239,68,68,.2);  color: #ef4444; }
+.badge-warning { padding: .2rem .6rem; border-radius: .3rem; font-size: .75rem; font-weight: 700; background: rgba(245,158,11,.2); color: #f59e0b; }
+.badge-info    { padding: .2rem .6rem; border-radius: .3rem; font-size: .75rem; font-weight: 700; background: rgba(56,189,248,.2); color: #38bdf8; }
+
+/* ── Animation utilities ────────────────────────────────── */
+@keyframes fadeIn  { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+.fade-in { animation: fadeIn .3s ease both; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { font-size: 14px; }
+}

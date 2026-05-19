@@ -1,0 +1,227 @@
+1. Tổng quan về hệ thống
+Tên hệ thống
+Online Learning System (Hệ thống học tập trực tuyến)
+
+Mục đích và đối tượng người dùng
+Mục đích: Cung cấp nền tảng học tập trực tuyến, hỗ trợ học sinh, giáo viên, quản trị viên quản lý và tham gia các khóa học, bài kiểm tra, tương tác AI.
+Đối tượng người dùng:
+Học sinh (Student)
+Content Manager
+Quản trị viên (Admin)
+Phụ huynh (Parent)
+Khách (Guest)
+Các chức năng chính
+Học bài, xem nội dung bài học
+Làm bài kiểm tra, chấm điểm tự động
+Quản lý khóa học, bài học, chương, môn học
+Tạo và quản lý câu hỏi, đề kiểm tra
+Chat AI hỗ trợ học tập, tạo câu hỏi tự động
+Thống kê kết quả học tập, quản lý người dùng
+Công nghệ sử dụng
+Ngôn ngữ lập trình: Java (Servlet/JSP), JavaScript, HTML/CSS
+Framework: JSTL, Bootstrap, jQuery
+Cơ sở dữ liệu: SQL Server
+Server: Apache Tomcat
+AI Integration: Google Gemini API (qua lớp AI.AiChat)
+Bảo mật: BCrypt cho mật khẩu, xác thực session
+2. Kiến trúc hệ thống
+Cấu trúc tổng thể
+Kiểu: Monolithic (Client-Server)
+Frontend: JSP, HTML, CSS, JavaScript
+Backend: Java Servlet, DAO pattern
+Database: SQL Server
+AI Integration: Giao tiếp qua API nội bộ
+Các thành phần chính
+Frontend: Giao diện người dùng (JSP, JS, CSS)
+Backend: Xử lý nghiệp vụ (Servlet, DAO, Model)
+Database: Lưu trữ dữ liệu (User, Lesson, Question, ...)
+API: Tích hợp AI (Gemini API)
+Authentication: Session, kiểm tra vai trò
+Sơ đồ luồng dữ liệu (mô tả)
+Người dùng đăng nhập → Backend xác thực → Session
+Người dùng chọn chức năng (học bài, làm kiểm tra, chat AI, ...) → Gửi request lên Servlet
+Servlet xử lý, truy vấn DB, trả về dữ liệu hoặc chuyển tiếp sang JSP
+Nếu dùng AI: Backend gửi prompt tới Gemini API → Nhận kết quả → Trả về frontend
+Giao thức & bảo mật
+Giao thức: HTTP/HTTPS
+Bảo mật:
+Mã hóa mật khẩu (BCrypt)
+Kiểm tra session, phân quyền
+Không lưu mật khẩu dạng plain text
+Có thể mở rộng JWT/OAuth nếu cần
+3. Chức năng chi tiết
+Danh sách các module
+Quản lý người dùng (User)
+Quản lý bài học (Lesson)
+Quản lý chương (Chapter)
+Quản lý môn học (Subject)
+Quản lý câu hỏi (Question)
+Quản lý bài kiểm tra (Test)
+Chat AI hỗ trợ học tập
+Thống kê, báo cáo
+Mô tả từng module
+Quản lý người dùng
+Đăng ký, đăng nhập, phân quyền
+Quản lý thông tin cá nhân, đổi mật khẩu
+Phân vai: Admin, Mentor, Student, Parent
+Quản lý bài học
+Tạo, sửa, xóa, xem bài học
+Gắn bài học với chương, môn học
+Chỉ Admin/Mentor có quyền tạo/sửa/xóa
+Quản lý câu hỏi
+Tạo, sửa, xóa, phân loại câu hỏi
+Gắn câu hỏi với bài học
+Hỗ trợ tạo câu hỏi bằng AI
+Chat AI
+Học sinh gửi câu hỏi → AI trả lời dựa trên nội dung bài học
+Tạo câu hỏi tự động cho bài học
+Thống kê
+Thống kê số lượng người dùng, bài học, câu hỏi, điểm số
+Thống kê theo thời gian, theo môn học
+Quy trình nghiệp vụ chính
+Tạo bài học
+Admin/Mentor đăng nhập → Chọn chức năng tạo bài học
+Nhập thông tin, chọn chương, lưu vào DB
+Có thể thêm nội dung, file, trạng thái
+Làm bài kiểm tra
+Học sinh chọn bài kiểm tra → Làm bài → Nộp bài
+Hệ thống tự động chấm điểm, lưu kết quả
+4. Cơ sở dữ liệu
+Lược đồ cơ sở dữ liệu (mô tả)
+User: user_id (PK), username, password, role, email, ...
+Lesson: lesson_id (PK), lesson_name, chapter_id (FK), content_text, status, inactive_date
+Question: question_id (PK), question_content, lesson_id (FK), status, is_ai_generated, answer, correct_answer
+Chapter, Subject, Test, TestResult, ...
+Mô tả các bảng quan trọng
+User
+Lưu thông tin đăng nhập, phân quyền, liên kết với học sinh/mentor/parent
+Lesson
+Lưu thông tin bài học, trạng thái, liên kết với chương
+Question
+Lưu nội dung câu hỏi, đáp án, trạng thái, liên kết bài học
+Dữ liệu mẫu/thống kê
+~1000+ người dùng, 200+ bài học, 5000+ câu hỏi (tùy thực tế)
+Thống kê số lượng theo vai trò, trạng thái
+5. Thống kê hệ thống
+Tổng số người dùng: X
+Tổng số bài học: Y
+Tổng số câu hỏi: Z
+Điểm trung bình: Tính theo từng bài kiểm tra
+Số người dùng mới/tháng: Thống kê theo thời gian
+Số bài kiểm tra hoàn thành: Theo từng tháng
+Thời gian phản hồi trung bình: < 1s (nội bộ), 2-5s (AI)
+Tỷ lệ uptime: > 99%
+6. Tích hợp AI
+Mô tả sử dụng AI
+Chat AI hỗ trợ học sinh trả lời câu hỏi về bài học
+Tạo câu hỏi tự động dựa trên nội dung bài học
+Hỗ trợ thống kê, báo cáo nhanh
+API AI
+Sử dụng Gemini API (qua AI.AiChat)
+Gửi prompt, nhận kết quả dạng text/html
+Trường hợp sử dụng AI
+Học sinh hỏi về nội dung bài học
+Giáo viên tạo nhanh bộ câu hỏi
+Thống kê, giải thích dữ liệu
+Giới hạn AI
+Không trả lời được các câu hỏi ngoài phạm vi bài học
+Không xử lý các yêu cầu ngoài ngữ cảnh giáo dục
+7. Quyền truy cập và vai trò
+Các vai trò người dùng
+Admin: Toàn quyền quản lý hệ thống
+Mentor: Quản lý bài học, câu hỏi, chấm điểm
+Student: Học bài, làm kiểm tra, xem kết quả
+Parent: Xem kết quả học tập của con
+Guest: Xem thông tin giới thiệu
+Quyền của từng vai trò
+Admin: CRUD tất cả dữ liệu, thống kê, phân quyền
+Mentor: CRUD bài học, câu hỏi, xem thống kê
+Student: Làm bài, xem bài học, chat AI
+Parent: Xem kết quả học tập của học sinh
+Chính sách bảo mật
+Dữ liệu cá nhân được bảo vệ, không chia sẻ ngoài hệ thống
+Chỉ người có quyền mới truy cập được dữ liệu nhạy cảm
+8. Hiệu suất và mở rộng
+Khả năng xử lý tải
+Thiết kế đáp ứng 1000+ người dùng đồng thời
+Có thể mở rộng bằng cách thêm server, tối ưu DB
+Kế hoạch mở rộng
+Tách API riêng cho AI, microservice nếu cần
+Tối ưu truy vấn, cache dữ liệu
+Vấn đề hiệu suất & giải pháp
+Đã tối ưu truy vấn SQL, phân trang dữ liệu lớn
+Sử dụng connection pool, giảm tải server
+1. Tổng quan hệ thống
+
+
+2. Các thành phần chức năng chính
+
+a. Quản lý môn học, chương, bài học
+
+Cho phép thêm, sửa, xóa, tìm kiếm môn học.
+Mỗi môn học có nhiều chương, mỗi chương có nhiều bài học.
+Bài học gồm: tiêu đề, nội dung văn bản, tài liệu đính kèm (URL hoặc file upload), trạng thái hoạt động, liên kết với chương.
+Hỗ trợ phân trang, tìm kiếm, lọc theo trạng thái hoặc từ khóa.
+b. Quản lý câu hỏi trắc nghiệm
+
+Cho phép thêm, sửa, xóa, tìm kiếm câu hỏi theo bài học.
+Mỗi câu hỏi gồm: nội dung, danh sách đáp án (A, B, C, D...), đáp án đúng, trạng thái hoạt động, thuộc tính sinh bởi AI hay không.
+Đáp án phải đúng định dạng, có ít nhất 2 lựa chọn, mỗi lựa chọn không quá 100 ký tự, tổng đáp án không quá 500 ký tự.
+Hỗ trợ import/export câu hỏi, phân loại theo mức độ khó, chủ đề.
+c. Quản lý người dùng và phân quyền
+
+Đăng ký, đăng nhập, quản lý thông tin cá nhân.
+Phân quyền: quản trị viên, giáo viên, học sinh, phụ huynh, mentor.
+Quản trị viên có toàn quyền quản lý hệ thống.
+Giáo viên quản lý môn học, bài học, câu hỏi, xem kết quả học sinh.
+Học sinh làm bài kiểm tra, xem kết quả, lịch sử học tập.
+Phụ huynh/mentor theo dõi tiến độ học tập của học sinh liên kết.
+d. Quản lý kiểm tra và kết quả
+
+Tạo đề kiểm tra tự động hoặc thủ công từ ngân hàng câu hỏi.
+Học sinh làm bài trực tuyến, hệ thống tự động chấm điểm.
+Lưu trữ kết quả: đáp án đã chọn, số câu đúng/sai, thời gian làm bài.
+Thống kê kết quả theo môn học, học sinh, lớp, thời gian.
+Cho phép xem lại lịch sử làm bài, phân tích điểm mạnh/yếu.
+e. Tích hợp AI sinh câu hỏi
+
+AI nhận nội dung bài học và sinh ra câu hỏi trắc nghiệm phù hợp.
+Đảm bảo câu hỏi và đáp án đúng định dạng, đáp án đúng nằm trong danh sách đáp án.
+Hỗ trợ sinh nhiều câu hỏi cùng lúc, phân loại mức độ khó.
+f. Giao diện người dùng
+
+Xây dựng bằng JSP/HTML/CSS, hỗ trợ responsive.
+Sidebar điều hướng, phân trang, tìm kiếm, lọc dữ liệu.
+Giao diện CRUD trực quan cho từng chức năng.
+Thông báo, xác nhận khi thao tác dữ liệu.
+g. Bảo mật và kiểm soát truy cập
+
+Xác thực người dùng qua đăng nhập.
+Phân quyền chi tiết cho từng chức năng.
+Kiểm soát truy cập dữ liệu theo vai trò.
+h. Cơ sở dữ liệu
+
+Lưu trữ tập trung các thông tin: môn học, chương, bài học, câu hỏi, người dùng, kết quả kiểm tra.
+Thiết kế chuẩn hóa, đảm bảo toàn vẹn dữ liệu, hỗ trợ truy vấn nhanh.
+3. Công nghệ sử dụng
+
+Backend: Java Servlet, JSP, JDBC.
+Frontend: HTML, CSS, JavaScript.
+Database: SQL Server.
+Tích hợp AI: Kết nối API sinh câu hỏi từ AI bên ngoài.
+Hỗ trợ mở rộng, tích hợp với các hệ thống khác.
+4. Quy trình hoạt động tổng quát
+
+Quản trị viên/giáo viên tạo môn học, chương, bài học, câu hỏi.
+Học sinh đăng nhập, chọn môn học, làm bài kiểm tra.
+Hệ thống tự động chấm điểm, lưu kết quả, thống kê.
+Phụ huynh/mentor đăng nhập theo dõi tiến độ học tập của học sinh.
+AI hỗ trợ sinh câu hỏi mới dựa trên nội dung bài học.
+Quản trị viên giám sát, quản lý toàn bộ hệ thống.
+5. Mục tiêu và lợi ích
+
+Số hóa toàn bộ quá trình học tập, kiểm tra, đánh giá.
+Tiết kiệm thời gian cho giáo viên, học sinh, phụ huynh.
+Tăng tính minh bạch, khách quan trong kiểm tra đánh giá.
+Hỗ trợ cá nhân hóa học tập nhờ AI.
+Dễ dàng mở rộng, tích hợp với các hệ thống giáo dục khác.
